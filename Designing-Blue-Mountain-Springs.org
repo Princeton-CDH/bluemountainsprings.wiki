@@ -1,1 +1,97 @@
-Richardson and Ruby's book.
+* Introduction
+   Richardson & Ruby's /Restful Web Services/ is a well-respected
+   introduction to designing and implementing Resource-Oriented
+   systems.  In Chapter 5, they suggest the following procedure for
+   designing a set of resources that can then be implemented via
+   HTTP's read-only interface (GET and HEAD).  For now, that will be
+   a sufficient design constraint for Blue Mountain.
+
+   Here's the procedure:
+
+   1) Figure out the data set
+   2) Split the data set into resources
+   3) Name the resources with URIs
+   4) Expose a subset of the uniform interface
+   5) Design the representation(s) accepted from the client
+   6) Design the representation(s) served to the client
+   7) Integrate this resource into existing resources, using
+      hypermedia links and forms
+   8) Consider the typical course of events: what's supposed to happen?
+   9) Consider error condtions: what might go wrong?
+
+** Figure Out the Data Set
+   At one level of abstraction, Blue Mountain is collection of
+   magazines and magazine issues. Blue Mountain Springs will serve up
+   issues of magazines in different forms: as page images, as
+   machine-readable transcriptions.
+
+   The data set contains magazine issues, but it also contains
+   representations of the /magazines/ as abstract entities.
+
+*** Using the FRBRoo Vocabulary
+    To create a robust model of a data set, one must have an
+    ontology.  We have investigated PRESSoo as a potential ontology for
+    modeling Blue Mountain.  What would it be like to use PRESSoo in
+    Blue Mountain Springs?
+
+    I note in passing here that it remains to be asked how PRESSoo's
+    model of magazines intersects with those models (implicit or
+    explicit, if the latter exist) used by scholars in periodical
+    studies.      
+** Resources
+* springs/
+  The top level of the service. This resource is the list of all the springs.
+** springs/serial_works
+  Magazines, as titles.  Returns the list of serial works in the Blue
+  Mountain resource.
+*** springs/serial_works/<bmtnid>
+    A representation of a particular serial work identified by
+    *<bmtnid>*.  The representation contains metadata, list of issues, etc.
+
+** springs/publication_expressions
+   Issues.  /springs/publication_expressions/ represents all the
+   issues in the Blue Mountain resource.
+
+*** springs/publication_expressions?dateBefore=DATE
+    Issues published before DATE.
+
+*** springs/publication_expressions?dateAfter=DATE
+    Issues published after DATE.
+
+*** springs/publication_expressions?dateBefore?=BEGIN_DATE&dateAfter=END_DATE
+    Issues published between BEGIN_DATE and END_DATE.
+
+*** springs/publicaton_expressions/<bmtnid>
+    The issues of a particular title (serial work).  The same filters
+    (dateBefore, dateAfter, etc.) may also be used here.
+
+** springs/self_contained_expressions
+   constituents
+*** springs/constituents/<constituentid>
+    Where /constituentid/ is of the form
+    #+BEGIN_EXAMPLE
+    issueid#cid
+    #+END_EXAMPLE
+
+    and /cid/ is the ID of the relatedItem in the issue's MODS record.
+    For example, to refer to Bayard Boyesen's poem "Lake" in the first
+    issue of /Broom/, one would compose the following identifier:
+
+    #+BEGIN_EXAMPLE
+    bmtnaap_1921-11_01/c003
+    #+END_EXAMPLE
+
+    The URL for this constituent would be the following:
+
+    #+BEGIN_EXAMPLE
+    http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003
+    #+END_EXAMPLE
+
+    A set of naming conventions, and/or content negotiation,
+    determines in what form the representation is delivered.  E.g.,
+    /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.txt/
+    would return a plain-text stream; 
+    /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.xml/
+    would return a TEI document;
+    /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.info/
+    might return a MODS record, or a json stream, or something to be determined.
