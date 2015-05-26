@@ -28,6 +28,16 @@
    The data set contains magazine issues, but it also contains
    representations of the /magazines/ as abstract entities.
 
+*** Modeling Magazines
+    Let's start simple.  We must wean ourselves from thinking in terms
+    of library-catalog data models and think instead of more general
+    properties.  This is why PRESSoo is so tempting -- and so
+    intimidating.  On the one hand, it's established, so we wouldn't
+    be reinventing the wheel; on the other hand, it's complicated:
+    very complicated.
+
+
+
 *** Using the FRBRoo Vocabulary
     To create a robust model of a data set, one must have an
     ontology.  We have investigated PRESSoo as a potential ontology for
@@ -38,7 +48,7 @@
     model of magazines intersects with those models (implicit or
     explicit, if the latter exist) used by scholars in periodical
     studies.      
-** Resources
+
 * springs/
   The top level of the service. This resource is the list of all the springs.
 ** springs/serial_works
