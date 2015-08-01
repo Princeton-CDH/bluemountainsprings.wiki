@@ -1,1 +1,74 @@
-Beginning the spec.
+* Metadata Springs
+** overview
+  An API to metadata about the objects in Blue Mountain.
+
+  The prefix for these routes is :: springs/metadata/
+
+  The API is based on the following data model:
+
+  - bmtnobjs :: Blue Mountain Objects: bibliographic entities that are
+       "in" Blue Mountain. Include /magazines/, /issues/, and /constituents/
+  - magazines :: the "titles" in Blue Mountain.
+  - issues    :: the periodic publications comprising a magazine.
+  - constituents :: identifiable textual or visual elements of an issue.
+  - bylines :: the strings denoting authors, illustrators,
+       etc. Distinct from /agents/.
+  - agents :: people or organizations who contribute in some way to
+       the magazine or issue. Includes authors, illustrators, editors,
+       publishers, printers, translators, etc.
+       
+
+** bmtnobjs
+   - metadata
+   - transcriptions?
+** magazines
+*** Properties
+   - title(s)
+   - contributors (editors, authors, etc.)
+   - start date
+   - end date
+   - number of issues
+   - place(s) of publication
+   - language(s) appearing in magazine (by percent of constituents)
+*** Routes (Resources)
+**** magazines/
+     The set of magazines in Blue Mountain.
+**** magazines/{bmtnid}
+     The magazine with the identifier /bmtnid/.
+**** magazines?{filter}
+     The set of magazines meeting the criteria specified in one or
+     more filter expressions.
+
+
+*** Representations
+**** text/html (default)
+**** application/json
+**** application/mods+xml
+**** application/mets+xml
+**** application/tei+xml
+**** application/rdf+xml
+
+
+*** Filters:
+   - start_run                  :: { w3cdtf }
+   - end_run                    :: { w3cdtf }
+   - primary_lang(s)            :: { iso639-2b }
+   - includes_lang(s)           :: { iso639-2b }
+   - with_bylines_containing    :: { string }
+   - with_contributions_by      :: { id }
+** issues
+   - title(s)
+   - date(s) of publication
+   - extent
+** constituents
+** bylines
+** agents
+
+* Full-Text Springs
+  An API to text-based expressions of Blue Mountain objects. Formats
+  are plain text (.txt) and TEI-XML.
+  - application/tei+xml
+
+* Filtered Springs
+* SPARQLing Springs
+* IIIF Springs
