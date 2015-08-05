@@ -1,3 +1,5 @@
+* Blue Mountain Springs Design Document
+  
 * Introduction
    Richardson & Ruby's /Restful Web Services/ is a well-respected
    introduction to designing and implementing Resource-Oriented
@@ -19,38 +21,61 @@
    8) Consider the typical course of events: what's supposed to happen?
    9) Consider error condtions: what might go wrong?
 
-** Figure Out the Data Set
-   At one level of abstraction, Blue Mountain is collection of
-   magazines and magazine issues. Blue Mountain Springs will serve up
-   issues of magazines in different forms: as page images, as
-   machine-readable transcriptions.
+* Blue Mountain's Data Set
+  At one level of abstraction, Blue Mountain is collection of
+  magazines and magazine issues. Blue Mountain Springs will serve up
+  issues of magazines in different forms: as page images, as
+  machine-readable transcriptions.
 
-   The data set contains magazine issues, but it also contains
-   representations of the /magazines/ as abstract entities.
+  The data set contains magazine issues, but it also contains
+  representations of the /magazines/ as abstract entities.
 
-*** Modeling Magazines
-    Let's start simple.  We must wean ourselves from thinking in terms
-    of library-catalog data models and think instead of more general
-    properties.  This is why PRESSoo is so tempting -- and so
-    intimidating.  On the one hand, it's established, so we wouldn't
-    be reinventing the wheel; on the other hand, it's complicated:
-    very complicated.
+  Both /magazines/ and /magazine issues/ have various bibliographic
+  properties, such as title and date of publication.  On the one hand,
+  these shold be modeled with Dublin Core, for LOD interoperability;
+  on the other hand, Dublin Core isn't terribly rich when it comes to
+  describing, say, the various relations between people and
+  publications (author and creator seem to be it; I don't yet know how
+  to express "X contributes to Y in the capacity Z," as MODS allows
+  with the <role> property).
 
+** Modeling Magazines
+   Let's start simple.  We must wean ourselves from thinking in terms
+   of library-catalog data models and think instead of more general
+   properties.  This is why PRESSoo is so tempting -- and so
+   intimidating.  On the one hand, it's established, so we wouldn't
+   be reinventing the wheel; on the other hand, it's complicated:
+   very complicated.
 
+*** Getty vocab
+    - periodicals
+      - magazines (periodicals)
+      - little magazines
+    - issues (object groupings)
 
-*** Using the FRBRoo Vocabulary
-    To create a robust model of a data set, one must have an
-    ontology.  We have investigated PRESSoo as a potential ontology for
-    modeling Blue Mountain.  What would it be like to use PRESSoo in
-    Blue Mountain Springs?
+*** Home-Grown
+    - magazines
+    - issues
 
-    I note in passing here that it remains to be asked how PRESSoo's
-    model of magazines intersects with those models (implicit or
-    explicit, if the latter exist) used by scholars in periodical
-    studies.      
+** Using the FRBRoo Vocabulary
+   To create a robust model of a data set, one must have an
+   ontology.  We have investigated PRESSoo as a potential ontology for
+   modeling Blue Mountain.  What would it be like to use PRESSoo in
+   Blue Mountain Springs?
+
+   I note in passing here that it remains to be asked how PRESSoo's
+   model of magazines intersects with those models (implicit or
+   explicit, if the latter exist) used by scholars in periodical
+   studies.      
 
 * springs/
   The top level of the service. This resource is the list of all the springs.
+** springs/magazines/
+   Returns a representation of the titles in Blue Mountain.
+   
+*** springs/magazines/{bmtnid}
+    Returns a representation of the object identified by /bmtnid/.
+
 ** springs/serial_works
   Magazines, as titles.  Returns the list of serial works in the Blue
   Mountain resource.
@@ -104,4 +129,10 @@
     /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.xml/
     would return a TEI document;
     /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.info/
-    might return a MODS record, or a json stream, or something to be determined.
+    might return a MODS record, or a json stream, or RDF, or something
+    to be determined.
+
+* Difference between springs and ReSTful interface
+  I don't think I've been distinguishing these properly. The ReSTful
+  URIs with content negotiation aren't springs.  The Springs are
+  services like names/ etc.

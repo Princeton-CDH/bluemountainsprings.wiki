@@ -1,1 +1,28 @@
 * Design Notes
+** Sorts of Resources to Expose
+   - List of magazine titles
+   - A specific title (e.g., /Broom/)
+   - The issues of a magazine
+     - within some date range
+   - A particular issue
+   - The constituents of a particular issue
+   - The constituents of an entire magazine run
+   - The ads in a particular issue, etc.
+   - The text of a particular article
+   - The digital reproduction of a drawing, print, or other graphical
+     printed constituent.
+   - The digital reproduction of some page or set of pages, or
+     portions of pages.
+   - The third word of the fifth paragraph of a particular article.
+   - The contributions of a particular creator
+
+** Resources
+*** Serial_Works
+    - /springs/serial_works
+    - /springs/serial_works/{bmtnid}
+    - /springs/serial_works?lang=langCode
+*** Expressions
+    - /springs/expressions
+    - /springs/expressions/{bmtnid}
+    - /springs/expressions?dateFrom=X&dateTo=Y
+*** Names
