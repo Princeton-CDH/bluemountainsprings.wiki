@@ -9,14 +9,32 @@
   - bmtnobjs :: Blue Mountain Objects: bibliographic entities that are
        "in" Blue Mountain. Include /magazines/, /issues/, and /constituents/
   - magazines :: the "titles" in Blue Mountain.
+    - run :: (property) the full, ordered sequence of issues published
+         during the lifetime of the magazine
+    - lifetime (duration) :: a timespan starting with the publication
+         date of the first issue in the run and ending with the
+         publication date of the last issue in the run
+    - title(s) :: one of perhaps several acceptable names for the
+         magazine taken as a whole.  /Titles/ have a /language/
+         property; one /title/ will be designated as the /primary
+         title/ within Blue Mountain
+    - editors :: one or more agents with editorial responsibility
+         during the lifetime of the magazine
+    - contributors :: one or more agents whose work appears in the run
+         of the magazine
+    - pubPlaces :: one or more places where the magazine was published
+         during its lifetime
+    - editorial content ::
+    - advertising content :: 
   - issues    :: the periodic publications comprising a magazine.
   - constituents :: identifiable textual or visual elements of an issue.
   - bylines :: the strings denoting authors, illustrators,
        etc. Distinct from /agents/.
   - agents :: people or organizations who contribute in some way to
-       the magazine or issue. Includes authors, illustrators, editors,
-       publishers, printers, translators, etc.
+       the magazine or issue, including authors, illustrators,
+       editors, publishers, printers, translators, etc.
        
+
 
 ** bmtnobjs
    - metadata
