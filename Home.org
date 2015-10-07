@@ -1,28 +1,14 @@
-* Design Notes
-** Sorts of Resources to Expose
-   - List of magazine titles
-   - A specific title (e.g., /Broom/)
-   - The issues of a magazine
-     - within some date range
-   - A particular issue
-   - The constituents of a particular issue
-   - The constituents of an entire magazine run
-   - The ads in a particular issue, etc.
-   - The text of a particular article
-   - The digital reproduction of a drawing, print, or other graphical
-     printed constituent.
-   - The digital reproduction of some page or set of pages, or
-     portions of pages.
-   - The third word of the fifth paragraph of a particular article.
-   - The contributions of a particular creator
+Blue Mountain Springs is a project sponsored by the Center for Digital
+Humanities at Princeton University. Its aim is to develop a suite of
+web services that can be used to to access the assets in Blue
+Mountain.
 
-** Resources
-*** Serial_Works
-    - /springs/serial_works
-    - /springs/serial_works/{bmtnid}
-    - /springs/serial_works?lang=langCode
-*** Expressions
-    - /springs/expressions
-    - /springs/expressions/{bmtnid}
-    - /springs/expressions?dateFrom=X&dateTo=Y
-*** Names
+This wiki documents the development of these resources.
+
+* What Are Springs?
+  Springs are nothing more or less than ReSTful web services;
+  consequently, Blue Mountain Springs is an example of a
+  Resource-Oriented Architecture (ROA).
+
+  - Clean set of design principles, understandable by any software engineer
+  - Supported by many software frameworks, including Ruby on Rails, Django, Flask, and RESTXQ.

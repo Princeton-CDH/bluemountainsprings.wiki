@@ -1,12 +1,11 @@
 * Blue Mountain Springs Design Document
-  
 * Introduction
    Richardson & Ruby's /Restful Web Services/ is a well-respected
    introduction to designing and implementing Resource-Oriented
    systems.  In Chapter 5, they suggest the following procedure for
    designing a set of resources that can then be implemented via
    HTTP's read-only interface (GET and HEAD).  For now, that will be
-   a sufficient design constraint for Blue Mountain.
+   a sufficient design constraint for Blue Mountain Springs.
 
    Here's the procedure:
 
@@ -21,118 +20,205 @@
    8) Consider the typical course of events: what's supposed to happen?
    9) Consider error condtions: what might go wrong?
 
-* Blue Mountain's Data Set
-  At one level of abstraction, Blue Mountain is collection of
+* Prelude: Sorts of Resources to Expose
+  We begin with an informal list of the sorts of things users might
+  want to extract from Blue Mountain, modeled as /resources/.
+
+   - List of magazine titles
+   - A specific title (e.g., /Broom/)
+   - The issues of a magazine
+     - within some date range
+   - A particular issue
+   - The constituents of a particular issue
+   - The constituents of an entire magazine run
+   - The ads in a particular issue, etc.
+   - The text of a particular article
+   - The digital reproduction of a drawing, print, or other graphical
+     printed constituent.
+   - The digital reproduction of some page or set of pages, or
+     portions of pages.
+   - The third word of the fifth paragraph of a particular article.
+   - The contributions of a particular creator
+
+* Blue Mountain's Data Set: Modeling Magazines
+  At a high level of abstraction, Blue Mountain is a collection of
   magazines and magazine issues. Blue Mountain Springs will serve up
   issues of magazines in different forms: as page images, as
-  machine-readable transcriptions.
+  machine-readable transcriptions, as RDF statements, etc.
 
   The data set contains magazine issues, but it also contains
   representations of the /magazines/ as abstract entities.
 
   Both /magazines/ and /magazine issues/ have various bibliographic
   properties, such as title and date of publication.  On the one hand,
-  these shold be modeled with Dublin Core, for LOD interoperability;
+  these should be modeled with Dublin Core, for LOD interoperability;
   on the other hand, Dublin Core isn't terribly rich when it comes to
   describing, say, the various relations between people and
-  publications (author and creator seem to be it; I don't yet know how
-  to express "X contributes to Y in the capacity Z," as MODS allows
-  with the <role> property).
+  publications (author and creator seem to be it; I don't yet know
+  how, for example, to express "X contributes to Y in the capacity Z,"
+  as MODS allows with the <role> property).
 
-** Modeling Magazines
-   Let's start simple.  We must wean ourselves from thinking in terms
-   of library-catalog data models and think instead of more general
-   properties.  This is why PRESSoo is so tempting -- and so
-   intimidating.  On the one hand, it's established, so we wouldn't
-   be reinventing the wheel; on the other hand, it's complicated:
-   very complicated.
+** Data Models
+   We begin with a home-grown data model that captures the concepts
+   familiar to scholars and librarians.  Beginning this way has the
+   advantage of staying close to users' models and thereby increasing
+   the likelihood that the interface will be self-explanatory.
 
-*** Getty vocab
-    - periodicals
-      - magazines (periodicals)
-      - little magazines
-    - issues (object groupings)
+   The disadvantage of a home-grown data model is that it may not
+   correspond with other commonly used conceptions, making data
+   linking and sharing difficult or impossible.  Therefore, one of the
+   criteria in desiging Blue Mountain's data model is that it be
+   compatible with the FRBRoo ontology.  This notion of
+   "compatibility" is deliberately vague at the moment and will be
+   sharpened as we go on.
 
-*** Home-Grown
-    - magazines
-    - issues
+** Classes
+*** Blue Mountain Object
+    A bibliographic entity that is "in" Blue Mountain.  Includes
+    /magazines/, /issues/, and /constituents/; in the future, Blue
+    Mountain will also include other bibliographic entities, such as
+    pamphlets, manifestos, etc., as well as secondary literature
+    (essays, etc.)
+*** Magazine
+    An abstract serial work comprising publications.
+*** Run
+    The full, ordered sequence of issues published during the lifetime
+    of a magazine.
+*** Lifetime (Duration)
+    A timespan starting with the publication date of the first issue
+    in the run and ending with the publication date of the last issue
+    in the run.
+*** Title
+    One of perhaps several acceptable names for the magazine taken as
+    a whole.  /Titles/ have a /language/ property; one /title/ will be
+    designated as the /primary title/ within Blue Mountain.
+*** Issue
+    One of periodic publications comprising a magazine.
+*** Agent
+    A person or organization that contributes in some way to a
+    magazine or issue, including authors, editors, publishers,
+    illustrators, printers, translators, etc.
+*** Editor
+    An agent responsible for editing a magazine or an issue
+*** Contributor
+    An agent whose work appears in a magazine
+*** Constituent
+*** Sponsored Advertisement
+*** Text
+*** Musical Score
+*** Artwork
+    It is very hard to find a term equivalent to the generic
+    term /text/ that one can use to refer to visual material published
+    or printed in a magazine.
+*** Byline
+    A string denoting the author, illustrator, etc. of a constituent.
+*** Page
+    A physical, paper surface.
+*** Facsimile
+    A digital image reproducing the appearance of a physical object.
+*** Surface
+    A coordinated region on a facsimile.
+*** Zone
+    A coordinated sub-region of a surface.
 
-** Using the FRBRoo Vocabulary
-   To create a robust model of a data set, one must have an
-   ontology.  We have investigated PRESSoo as a potential ontology for
-   modeling Blue Mountain.  What would it be like to use PRESSoo in
-   Blue Mountain Springs?
+** Properties
+| predicate      | domain               | range    | description |
+|----------------+----------------------+----------+-------------|
+| has_title      | Blue Mountain Object | Title    |             |
+| has_start_date | Magazine? Run        | Date     |             |
+| has_end_date   | Magazine? Run        | Date     |             |
+| has_pub_date   | Issue                | Date     |             |
+| written_in     | Constituent          | Language |             |
 
-   I note in passing here that it remains to be asked how PRESSoo's
-   model of magazines intersects with those models (implicit or
-   explicit, if the latter exist) used by scholars in periodical
-   studies.      
+** Representation and Serialization
+   Users of the Blue Mountain Springs services can specify the format
+   in which they want to receive their data.  Web services commonly
+   provide two ways of specifying format: through content negotiation
+   in the HTTP Header and through file-naming conventions:
 
-* springs/
-  The top level of the service. This resource is the list of all the springs.
-** springs/magazines/
-   Returns a representation of the titles in Blue Mountain.
-   
-*** springs/magazines/{bmtnid}
-    Returns a representation of the object identified by /bmtnid/.
+| format | mimetype                  | extension |
+|--------+---------------------------+-----------|
+| html   | text/html                 | .html     |
+| json   | application/json          | .json     |
+| mods   | application/mods+xml      | .mods     |
+| mets   | application/mets+xml      | .mets     |
+| tei    | application/tei+xml       | .tei      |
+| rdf    | application/rdf+xml       | .rdf      |
+| csv    | text/csv                  | .csv      |
+| tsv    | text/tab-separated-values | .tsv      |
 
-** springs/serial_works
-  Magazines, as titles.  Returns the list of serial works in the Blue
-  Mountain resource.
-*** springs/serial_works/<bmtnid>
-    A representation of a particular serial work identified by
-    *<bmtnid>*.  The representation contains metadata, list of issues, etc.
+** Naming Resources
+*** springs/
+    The top level of the service. This resource is the list of all
+    available resources.
+*** springs/magazines/
+    The set of magazines in Blue Mountain.
+**** springs/magazines/{bmtnid}
+     The magazine identified by the token /bmtnid/.
+**** springs/magazines?{filter}
+     The set of magazines meeting the criteria expressed in one or
+     more filter expressions.  These filters include:
+     - start_run
+     - end_run
+     - primary_langs
+     - includes_lang
+     - with_byline_containing
+     - with_contributions_by
+**** springs/magazines/{bmtnid}/issues
+     (possible)
+**** springs/magazines/{bmtnid}/issues?{filter}
+*** springs/issues
+    The set of all issues in the Blue Mountain resource.
+**** springs/issues?{filter}
+     The set of issues meeting the criteria expressed in one or more
+     filter expressions.  These filters include
 
-** springs/publication_expressions
-   Issues.  /springs/publication_expressions/ represents all the
-   issues in the Blue Mountain resource.
+     - bmtnid = {bmtnid}
+     - dateBefore={date}
+     - dateAfter={date}
+**** springs/issues/{issueid}
+**** springs/issues/{issueid}/constituents
+**** springs/issues/{issueid}/constituents?{filter}
+     - has_type
+**** springs/issues/{issueid}/pages
+**** springs/issues/{issueid}/manifest
+     A IIIF manifest for the issue.
+*** springs/constituents
+    All the constituents in the Blue Mountain resource.  Equivalent to
+    springs/self_contained_expressions. 
+**** springs/constituents/{constituentid}
+     Where /constituentid/ is of the form
+     #+BEGIN_EXAMPLE
+     issueid#cid
+     #+END_EXAMPLE
 
-*** springs/publication_expressions?dateBefore=DATE
-    Issues published before DATE.
+     and /cid/ is the ID of the relatedItem in the issue's MODS record.
+     For example, to refer to Bayard Boyesen's poem "Lake" in the first
+     issue of /Broom/, one would compose the following identifier:
 
-*** springs/publication_expressions?dateAfter=DATE
-    Issues published after DATE.
+     #+BEGIN_EXAMPLE
+     bmtnaap_1921-11_01/c003
+     #+END_EXAMPLE
 
-*** springs/publication_expressions?dateBefore?=BEGIN_DATE&dateAfter=END_DATE
-    Issues published between BEGIN_DATE and END_DATE.
+     The URL for this constituent would be the following:
 
-*** springs/publicaton_expressions/<bmtnid>
-    The issues of a particular title (serial work).  The same filters
-    (dateBefore, dateAfter, etc.) may also be used here.
-
-** springs/self_contained_expressions
-   constituents
-*** springs/constituents/<constituentid>
-    Where /constituentid/ is of the form
-    #+BEGIN_EXAMPLE
-    issueid#cid
-    #+END_EXAMPLE
-
-    and /cid/ is the ID of the relatedItem in the issue's MODS record.
-    For example, to refer to Bayard Boyesen's poem "Lake" in the first
-    issue of /Broom/, one would compose the following identifier:
-
-    #+BEGIN_EXAMPLE
-    bmtnaap_1921-11_01/c003
-    #+END_EXAMPLE
-
-    The URL for this constituent would be the following:
-
-    #+BEGIN_EXAMPLE
-    http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003
-    #+END_EXAMPLE
-
-    A set of naming conventions, and/or content negotiation,
-    determines in what form the representation is delivered.  E.g.,
-    /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.txt/
-    would return a plain-text stream; 
-    /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.xml/
-    would return a TEI document;
-    /http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003.info/
-    might return a MODS record, or a json stream, or RDF, or something
-    to be determined.
-
-* Difference between springs and ReSTful interface
-  I don't think I've been distinguishing these properly. The ReSTful
-  URIs with content negotiation aren't springs.  The Springs are
-  services like names/ etc.
+     #+BEGIN_EXAMPLE
+     http://bluemountain.princeton.edu/springs/constituents/bmtnaap_1921-11_01/c003
+     #+END_EXAMPLE
+**** springs/constituents?{filter}
+     - has_type
+**** springs/constituents/{constituentid}/manifest
+*** springs/agents
+**** springs/agents?{filter}
+     - has_role
+**** springs/agents/{bmtnid | issueid | constituentid}
+     Agents and bylines are not the same: /byline/ is the string
+     printed in the magazine; /agent/ is the authorized identity of a
+     person (or organization) represented by a byline.
+**** springs/agents/{agentid}
+     A representation of an agent (author, editor, artist, etc.)
+*** springs/bylines/{bmtnid | issueid | constituentid}
+**** springs/bylines/{filter}
+     The set of bylines meeting the criteria expressed in one or more
+     filter expressions.  These filters include:
+     - is_authorized = {yes|no}
