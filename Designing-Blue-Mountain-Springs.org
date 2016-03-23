@@ -1,4 +1,7 @@
-* Blue Mountain Springs Design Document
+#+TITLE: Blue Mountain Springs Design Document
+#+DATE: <2016-01-17 Sun>
+#+AUTHOR: Clifford Wulfman
+#+EMAIL: cwulfman@princeton.edu
 * Introduction
    Richardson & Ruby's /Restful Web Services/ is a well-respected
    introduction to designing and implementing Resource-Oriented
@@ -20,27 +23,27 @@
    8) Consider the typical course of events: what's supposed to happen?
    9) Consider error condtions: what might go wrong?
 
-* Prelude: Sorts of Resources to Expose
-  We begin with an informal list of the sorts of things users might
-  want to extract from Blue Mountain, modeled as /resources/.
-
-   - List of magazine titles
-   - A specific title (e.g., /Broom/)
-   - The issues of a magazine
-     - within some date range
-   - A particular issue
-   - The constituents of a particular issue
-   - The constituents of an entire magazine run
-   - The ads in a particular issue, etc.
-   - The text of a particular article
-   - The digital reproduction of a drawing, print, or other graphical
-     printed constituent.
-   - The digital reproduction of some page or set of pages, or
-     portions of pages.
-   - The third word of the fifth paragraph of a particular article.
-   - The contributions of a particular creator
-
 * Blue Mountain's Data Set: Modeling Magazines
+** Prelude: Sorts of Resources to Expose
+   We begin with an informal list of the sorts of things users might
+   want to extract from Blue Mountain, modeled as /resources/.
+
+    - List of magazine titles
+    - A specific title (e.g., /Broom/)
+    - The issues of a magazine
+      - within some date range
+    - A particular issue
+    - The constituents of a particular issue
+    - The constituents of an entire magazine run
+    - The ads in a particular issue, etc.
+    - The text of a particular article
+    - The digital reproduction of a drawing, print, or other graphical
+      printed constituent.
+    - The digital reproduction of some page or set of pages, or
+      portions of pages.
+    - The third word of the fifth paragraph of a particular article.
+    - The contributions of a particular creator
+
   At a high level of abstraction, Blue Mountain is a collection of
   magazines and magazine issues. Blue Mountain Springs will serve up
   issues of magazines in different forms: as page images, as
@@ -61,15 +64,16 @@
 ** Data Models
    We begin with a home-grown data model that captures the concepts
    familiar to scholars and librarians.  Beginning this way has the
-   advantage of staying close to users' models and thereby increasing
-   the likelihood that the interface will be self-explanatory.
+   advantage of staying close to users' domain models and thereby
+   increasing the likelihood that the interface will be
+   self-explanatory.
 
    The disadvantage of a home-grown data model is that it may not
    correspond with other commonly used conceptions, making data
    linking and sharing difficult or impossible.  Therefore, one of the
    criteria in desiging Blue Mountain's data model is that it be
    compatible with the FRBRoo ontology.  This notion of
-   "compatibility" is deliberately vague at the moment and will be
+   ``compatibility'' is deliberately vague at the moment and will be
    sharpened as we go on.
 
 ** Classes
@@ -99,13 +103,22 @@
     magazine or issue, including authors, editors, publishers,
     illustrators, printers, translators, etc.
 *** Editor
-    An agent responsible for editing a magazine or an issue
+    An agent responsible for editing a magazine or an issue.
 *** Contributor
-    An agent whose work appears in a magazine
+    An agent whose work appears in a magazine.
 *** Constituent
+    Content constituting a magazine issue.  We are deliberately vague
+    about classifying constituents, because classification is fraught
+    and out of scope.  Articles, illustrations, poems, musical scores,
+    advertisements, art reproductions: all these are constituents.
 *** Sponsored Advertisement
+    An advertisement for some product, service, or event.
 *** Text
+    Text as commonly understood: printed words as distinguished from
+    graphical marks or musical notation.
 *** Musical Score
+    A constituent comprised mainly of musical notations; a musical
+    score as commonly understood.
 *** Artwork
     It is very hard to find a term equivalent to the generic
     term /text/ that one can use to refer to visual material published
@@ -122,13 +135,13 @@
     A coordinated sub-region of a surface.
 
 ** Properties
-| predicate      | domain               | range    | description |
-|----------------+----------------------+----------+-------------|
-| has_title      | Blue Mountain Object | Title    |             |
-| has_start_date | Magazine? Run        | Date     |             |
-| has_end_date   | Magazine? Run        | Date     |             |
-| has_pub_date   | Issue                | Date     |             |
-| written_in     | Constituent          | Language |             |
+| predicate         | domain               | range    | description |
+|-------------------+----------------------+----------+-------------|
+| has_title         | Blue Mountain Object | Title    |             |
+| has_start_date    | Magazine? Run        | Date     |             |
+| has_end_date      | Magazine? Run        | Date     |             |
+| has_pub_date      | Issue                | Date     |             |
+| contains_language | Constituent          | Language |             |
 
 ** Representation and Serialization
    Users of the Blue Mountain Springs services can specify the format

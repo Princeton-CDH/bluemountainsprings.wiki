@@ -4,11 +4,3 @@ web services that can be used to to access the assets in Blue
 Mountain.
 
 This wiki documents the development of these resources.
-
-* What Are Springs?
-  Springs are nothing more or less than ReSTful web services;
-  consequently, Blue Mountain Springs is an example of a
-  Resource-Oriented Architecture (ROA).
-
-  - Clean set of design principles, understandable by any software engineer
-  - Supported by many software frameworks, including Ruby on Rails, Django, Flask, and RESTXQ.
