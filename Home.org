@@ -3,4 +3,102 @@ Humanities at Princeton University. Its aim is to develop a suite of
 web services that can be used to to access the assets in Blue
 Mountain.
 
-This wiki documents the development of these resources.
+* Main API
+   The base URI of the API is the following:
+   #+BEGIN_SRC 
+   http://bluemountain.princeton.edu/springs/
+   #+END_SRC
+
+** Resource Keys: the Blue Mountain Identifier (bmtnid)
+   TK. Will reprise information in the Blue Mountain specifications.
+** Resources
+   
+*** magazines
+    Get representations of the magazines in Blue Mountain.
+
+**** Request
+     | Method | Accept Header       | URL                 |
+     |--------+---------------------+---------------------|
+     | GET    | text/csv            | magazines/<bmtnid>* |
+     |        | application/json    |                     |
+     |        | application/tei+xml |                     |
+     |        | application/rdf+xml |                     |
+
+**** Response Body by Content Type
+***** text/csv
+      Conforms with [[https://www.ietf.org/rfc/rfc4180.txt][RFC 4180]] where the record fields are the following:
+      - bmtnid :: xs:string; see above for bmtnid format
+      - primaryTitle :: xs:string
+      - primaryLanguages :: a |-delimited string of [[http://www.loc.gov/standards/iso639-2/][ISO 639-2]] codes
+      - startDate :: w3cdtf
+      - endDate :: w3cdtf
+      - issueCount :: xs:int
+      - issues :: xs:anyuri; URI for a representation of the magazine's issues
+***** application/json
+      A JSON object with the following keys:
+      - bmtnid :: xs:string; see above for bmtnid format
+      - primaryTitle :: xs:string
+      - primaryLanguages :: a |-delimited string of [[http://www.loc.gov/standards/iso639-2/][ISO 639-2]] codes
+      - startDate :: w3cdtf
+      - endDate :: w3cdtf
+      - issueCount :: xs:int
+      - issues :: xs:anyuri; URI for a representation of the magazine's issues
+***** application/tei+xml
+      [To be further specified; a TEI document conforming with [a]
+      Blue Mountain schema, containing a teiHeader with metadata and a
+      body with a list of links to issues.
+***** application/rdf+xml
+      An RDF document
+
+**** Response Headers
+     - Content-Type
+     - Access-Control-Allow-Origin
+**** Status Codes
+     - 200 OK
+
+*** issues
+    Get representations of magazine issues in Blue Mountain
+
+**** Request
+     | Method | Accept Header       | URL                 |
+     |--------+---------------------+---------------------|
+     | GET    | text/csv            | issues/<bmtnid>* |
+     |        | application/json    |                     |
+     |        | application/tei+xml |                     |
+     |        | application/rdf+xml |                     |
+
+
+*** contributors
+    Get representations of contributors to magazines in Blue Mountain
+
+**** Request
+     | Method | Accept Header       | URL                    |
+     |--------+---------------------+------------------------|
+     | GET    | text/csv            | contributors/<bmtnid>* |
+     |        | application/json    |                        |
+     |        | application/tei+xml |                        |
+     |        | application/rdf+xml |                        |
+
+
+*** constituents
+    Get representations of constituents of magazines  in Blue Mountain
+
+**** Request
+     | Method | Accept Header       | URL                    |
+     |--------+---------------------+------------------------|
+     | GET    | text/csv            | contributors/<bmtnid>* |
+     |        | application/json    |                        |
+     |        | application/tei+xml |                        |
+     |        | application/rdf+xml |                        |
+
+
+
+* IIIF API
+  This API implements the web service specified by the IIIF
+  Presentation API (http://iiif.io/api/presentation/2.0/)
+
+  The base URI of the IIIF API is the following:
+
+  #+BEGIN_SRC 
+  http://bluemountain.princeton.edu/springs/iiif/
+  #+END_SRC
