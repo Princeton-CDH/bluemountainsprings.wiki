@@ -39,22 +39,27 @@ Mountain.
 **** Response Body by Content Type
 ***** text/csv
       Conforms with [[https://www.ietf.org/rfc/rfc4180.txt][RFC 4180]] where the record fields are the following:
-      - bmtnid :: xs:string; see above for bmtnid format
-      - primaryTitle :: xs:string
-      - primaryLanguages :: a |-delimited string of [[http://www.loc.gov/standards/iso639-2/][ISO 639-2]] codes
-      - startDate :: w3cdtf
-      - endDate :: w3cdtf
-      - issueCount :: xs:int
-      - issues :: xs:anyuri; URI for a representation of the magazine's issues
+| field           | type                                   |
+|-----------------+----------------------------------------|
+| bmtnid          | xs:string; see above for bmtnid format |
+| primaryTitle    | xs:string                              |
+| primaryLanguage | a delimited string of [[http://www.loc.gov/standards/iso639-2/][ISO 639-2]] codes  |
+| startDate       | w3cdtf                                 |
+| endDate         | w3cdtf                                 |
+| isssus          | xs:anyuri                              |
+
 ***** application/json
       A JSON object with the following properties:
-      - bmtnid :: xs:string; see above for bmtnid format
-      - primaryTitle :: xs:string
-      - primaryLanguages :: a |-delimited string of [[http://www.loc.gov/standards/iso639-2/][ISO 639-2]] codes
-      - startDate :: w3cdtf
-      - endDate :: w3cdtf
-      - issueCount :: xs:int
-      - issues :: xs:anyuri; URI for a representation of the magazine's issues
+| property        | type                                   |
+|-----------------+----------------------------------------|
+| bmtnid          | xs:string; see above for bmtnid format |
+| primaryTitle    | xs:string                              |
+| primaryLanguage | a delimited string of [[http://www.loc.gov/standards/iso639-2/][ISO 639-2]] codes  |
+| startDate       | w3cdtf                                 |
+| endDate         | w3cdtf                                 |
+| isssus          | xs:anyuri                              |
+
+
 ***** application/tei+xml
       [To be further specified; a TEI document conforming with [a]
       Blue Mountain schema, containing a teiHeader with metadata and a
